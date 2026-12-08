@@ -21,9 +21,15 @@ builder.Services.AddDefaultIdentity<UygulamaKullanicisi>(options =>
 })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Hesap/GirisYap";
+    options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
+});
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+await VeriTohumlama.BaslatAsync(app.Services);
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
