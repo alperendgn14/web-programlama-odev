@@ -1,0 +1,45 @@
+﻿@model VetKlinik.Web.Models.ViewModels.AdminOzetViewModel
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<h2 class="mb-4">Yönetim Paneli</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-primary h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Klinikler</h6>
+                <h2 class="mb-3">@Model.KlinikSayisi</h2>
+                <a asp-controller="Klinik" asp-action="Index" class="btn btn-sm btn-outline-primary">Yönet</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-success h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Hizmetler</h6>
+                <h2 class="mb-3">@Model.HizmetSayisi</h2>
+                <a asp-controller="Hizmet" asp-action="Index" class="btn btn-sm btn-outline-success">Yönet</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-info h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Veteriner Hekimler</h6>
+                <h2 class="mb-3">@Model.VeterinerSayisi</h2>
+                <span class="badge bg-secondary">Sonraki aşamada eklenecek</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-warning h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Bekleyen Randevular</h6>
+                <h2 class="mb-3">@Model.BekleyenRandevuSayisi</h2>
+                <small class="text-muted">Kayıtlı hayvan: @Model.EvcilHayvanSayisi</small>
+            </div>
+        </div>
+    </div>
+</div>

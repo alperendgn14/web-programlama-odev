@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Web.Data;
 using VetKlinik.Web.Models.Entities;
+using VetKlinik.Web.Services.Implementations;
+using VetKlinik.Web.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +29,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
 });
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IKlinikYonetimServisi, KlinikYonetimServisi>();
 
 var app = builder.Build();
 await VeriTohumlama.BaslatAsync(app.Services);
