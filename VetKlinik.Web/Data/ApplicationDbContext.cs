@@ -16,7 +16,7 @@ public class ApplicationDbContext : IdentityDbContext<UygulamaKullanicisi>
     public DbSet<Veteriner> Veterinerler => Set<Veteriner>();
     public DbSet<VeterinerMusaitlik> VeterinerMusaitlikleri => Set<VeterinerMusaitlik>();
     public DbSet<EvcilHayvan> EvcilHayvanlar => Set<EvcilHayvan>();
-    public DbSet<AsiKaydi> AsiKayitları => Set<AsiKaydi>();
+    public DbSet<AsiKaydi> AsiKayitlari => Set<AsiKaydi>();
     public DbSet<Randevu> Randevular => Set<Randevu>();
 
     protected override void OnModelCreating(ModelBuilder builder)

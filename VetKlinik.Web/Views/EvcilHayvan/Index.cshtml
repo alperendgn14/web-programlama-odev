@@ -1,0 +1,64 @@
+﻿@model List<VetKlinik.Web.Models.Entities.EvcilHayvan>
+@{
+    bool yetkiliRolMu = ViewBag.YetkiliRolMu ?? false;
+    ViewData["Title"] = yetkiliRolMu ? "Tüm Evcil Hayvanlar" : "Evcil Hayvanlarım";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@ViewData["Title"]</h2>
+    <a asp-action="Ekle" class="btn btn-primary">+ Yeni Evcil Hayvan</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Henüz kayıtlı bir evcil hayvan bulunmuyor. Yeni bir kayıt ekleyerek başlayabilirsiniz.
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var hayvan in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(hayvan.FotografYolu))
+                    {
+                        <img src="@hayvan.FotografYolu" class="card-img-top" alt="@hayvan.Ad"
+                             style="height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="bg-light d-flex align-items-center justify-content-center text-muted"
+                             style="height: 200px;">
+                            <span>Fotoğraf Yok</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title mb-1">@hayvan.Ad</h5>
+                        <p class="text-muted mb-2">@hayvan.Tur / @hayvan.Irk</p>
+                        <ul class="list-unstyled small mb-3">
+                            <li><strong>Doğum:</strong> @hayvan.DogumTarihi.ToString("dd.MM.yyyy")</li>
+                            <li><strong>Kilo:</strong> @hayvan.Kilo kg</li>
+                            <li><strong>Aşı Kaydı:</strong> @hayvan.AsiKayitlari.Count adet</li>
+                            @if (yetkiliRolMu)
+                            {
+                                <li><strong>Sahip:</strong> @hayvan.Sahip.AdSoyad</li>
+                            }
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <a asp-action="Detay" asp-route-id="@hayvan.Id" class="btn btn-sm btn-primary">Detay & Aşılar</a>
+                        <div>
+                            <a asp-action="Duzenle" asp-route-id="@hayvan.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                            <form asp-action="Sil" asp-route-id="@hayvan.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('@hayvan.Ad kaydını ve aşı geçmişini silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
