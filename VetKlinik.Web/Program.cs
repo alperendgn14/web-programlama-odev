@@ -30,6 +30,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IKlinikYonetimServisi, KlinikYonetimServisi>();
+builder.Services.AddScoped<IVeterinerServisi, VeterinerServisi>();
 
 var app = builder.Build();
 await VeriTohumlama.BaslatAsync(app.Services);
